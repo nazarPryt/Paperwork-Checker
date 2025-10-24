@@ -56,10 +56,11 @@ jobs:
           WEBSITE_URL: ${{ secrets.WEBSITE_URL }}
         run: pnpm run check-now
 
-      - name: Upload screenshot on failure
+      - name: Upload screenshots on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
-          path: screenshot-*.png
+          path: screenshots/
           retention-days: 7
+          if-no-files-found: ignore

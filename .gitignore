@@ -2,7 +2,7 @@ node_modules/
 dist/
 .env
 *.log
-*.png
+screenshots/
 .claudeignore
 .DS_Store
 .idea/

@@ -1,7 +1,27 @@
 import puppeteer from 'puppeteer'
 import * as dotenv from 'dotenv'
+import * as fs from 'fs'
+import * as path from 'path'
 
 dotenv.config()
+
+// Create screenshots directory if it doesn't exist
+const SCREENSHOTS_DIR = path.join(process.cwd(), 'screenshots')
+if (!fs.existsSync(SCREENSHOTS_DIR)) {
+   fs.mkdirSync(SCREENSHOTS_DIR, {recursive: true})
+}
+
+// Helper function to generate human-readable timestamp for filenames
+function getReadableTimestamp(): string {
+   const now = new Date()
+   const year = now.getFullYear()
+   const month = String(now.getMonth() + 1).padStart(2, '0')
+   const day = String(now.getDate()).padStart(2, '0')
+   const hours = String(now.getHours()).padStart(2, '0')
+   const minutes = String(now.getMinutes()).padStart(2, '0')
+   const seconds = String(now.getSeconds()).padStart(2, '0')
+   return `${year}-${month}-${day}_${hours}-${minutes}-${seconds}`
+}
 
 export interface CheckResult {
    success: boolean
@@ -69,7 +89,10 @@ export async function checkPaperwork(): Promise<CheckResult> {
 
       // Optional: Take a screenshot for debugging (only on error or if CI env variable is set)
       if (process.env.CI || process.env.SAVE_SCREENSHOT === 'true') {
-         await page.screenshot({path: `screenshot-${Date.now()}.png`})
+         const timestamp = getReadableTimestamp()
+         const screenshotPath = path.join(SCREENSHOTS_DIR, `success_${timestamp}.png`) as `${string}.png`
+         await page.screenshot({path: screenshotPath})
+         console.log(`Screenshot saved: ${screenshotPath}`)
       }
 
       await browser.close()
@@ -88,7 +111,10 @@ export async function checkPaperwork(): Promise<CheckResult> {
          try {
             const page = (await browser.pages())[0]
             if (page) {
-               await page.screenshot({path: `screenshot-error-${Date.now()}.png`})
+               const timestamp = getReadableTimestamp()
+               const screenshotPath = path.join(SCREENSHOTS_DIR, `error_${timestamp}.png`) as `${string}.png`
+               await page.screenshot({path: screenshotPath})
+               console.log(`Error screenshot saved: ${screenshotPath}`)
             }
          } catch (screenshotError) {
             console.error('Failed to take error screenshot:', screenshotError)

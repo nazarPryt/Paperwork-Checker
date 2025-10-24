@@ -178,7 +178,11 @@ sudo systemctl start paperwork-checker
 
 ### Screenshots for Debugging
 
-When a check runs, it saves a screenshot in the project root directory. Check these if results aren't as expected.
+Screenshots are automatically saved in the `screenshots/` folder with human-readable names:
+- Success: `success_2025-10-24_14-30-45.png`
+- Errors: `error_2025-10-24_14-30-45.png`
+
+You can easily see when each screenshot was taken from the filename.
 
 ### Common Issues
 
@@ -199,6 +203,7 @@ paperwork-checker/
 │   ├── index.ts       # Main scheduler
 │   ├── checker.ts     # Paperwork checking logic
 │   └── telegram.ts    # Telegram notification service
+├── screenshots/       # Debug screenshots (not in git)
 ├── dist/              # Compiled JavaScript (after build)
 ├── .env               # Your configuration (not in git)
 ├── .env.example       # Example configuration
