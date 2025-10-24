@@ -30,7 +30,7 @@ SCHEDULE_TIME_2=0 18 * * *
 ## Step 4: Find Website Selectors (5 minutes)
 
 ```bash
-npm run find-selectors
+pnpm run find-selectors
 ```
 
 This opens the browser and shows you the CSS selectors. Update them in `src/checker.ts`:
@@ -52,20 +52,20 @@ const resultText = await page.$eval('PUT_YOUR_RESULTS_SELECTOR_HERE', ...);
 
 ```bash
 # Test Telegram
-npm run test-telegram
+pnpm run test-telegram
 
 # Test full check
-npm run check-now
+pnpm run check-now
 ```
 
 ## Step 6: Run (1 minute)
 
 ```bash
 # Build
-npm run build
+pnpm run build
 
 # Start scheduler
-npm start
+pnpm start
 ```
 
 Done! You'll now get Telegram messages twice daily.

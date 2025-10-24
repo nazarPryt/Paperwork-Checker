@@ -13,7 +13,7 @@ Automated paperwork status checker that runs twice daily and sends notifications
 ## Prerequisites
 
 - Node.js (v16 or higher)
-- npm or yarn
+- pnpm (install with: `npm install -g pnpm`)
 - A Telegram account
 
 ## Setup
@@ -21,7 +21,7 @@ Automated paperwork status checker that runs twice daily and sends notifications
 ### 1. Install Dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 2. Create a Telegram Bot
@@ -83,7 +83,7 @@ await page.waitForSelector('.result-container'); // Change to match results
 ### Test the Telegram Connection
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 This will send a test message to your Telegram.
@@ -91,7 +91,7 @@ This will send a test message to your Telegram.
 ### Test Manual Check
 
 ```bash
-npm run check-now
+pnpm run check-now
 ```
 
 This performs a single paperwork check and sends the result to Telegram.
@@ -99,8 +99,8 @@ This performs a single paperwork check and sends the result to Telegram.
 ### Start the Scheduler
 
 ```bash
-npm run build
-npm start
+pnpm run build
+pnpm start
 ```
 
 The scheduler will now run continuously and check twice daily according to your schedule.
@@ -108,7 +108,7 @@ The scheduler will now run continuously and check twice daily according to your 
 ### Run in Development Mode
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 ## Schedule Configuration
@@ -127,12 +127,12 @@ Examples:
 
 1. Install PM2:
 ```bash
-npm install -g pm2
+pnpm add -g pm2
 ```
 
 2. Start the service:
 ```bash
-npm run build
+pnpm run build
 pm2 start dist/index.js --name paperwork-checker
 pm2 save
 pm2 startup

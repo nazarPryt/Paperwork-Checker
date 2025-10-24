@@ -1,7 +1,7 @@
 {
   "name": "paperwork-checker",
   "version": "1.0.0",
-  "description": "",
+  "description": "Automated paperwork (Italian Permesso di soggiorno) status checker with Telegram notifications",
   "main": "index.js",
   "scripts": {
     "build": "tsc",
@@ -11,21 +11,26 @@
     "find-selectors": "ts-node src/find-selectors.ts",
     "test-telegram": "ts-node src/telegram.ts"
   },
-  "keywords": [],
+  "keywords": [
+    "automation",
+    "paperwork",
+    "scraper",
+    "telegram"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@types/node": "^24.9.1",
-    "dotenv": "^17.2.3",
-    "node-cron": "^4.2.1",
-    "node-telegram-bot-api": "^0.66.0",
-    "puppeteer": "^24.26.1",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "@types/node": "24.9.1",
+    "dotenv": "17.2.3",
+    "node-cron": "4.2.1",
+    "node-telegram-bot-api": "0.66.0",
+    "puppeteer": "24.26.1",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3"
   },
   "devDependencies": {
-    "@types/node-cron": "^3.0.11",
-    "@types/node-telegram-bot-api": "^0.64.11"
+    "@types/node-cron": "3.0.11",
+    "@types/node-telegram-bot-api": "0.64.11"
   }
 }
