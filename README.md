@@ -93,18 +93,26 @@ await page.waitForSelector('.result-container'); // Change to match results
 ### Test the Telegram Connection
 
 ```bash
-pnpm run dev
+pnpm run test-telegram
 ```
 
 This will send a test message to your Telegram.
 
-### Test Manual Check
+### Test Manual Check with Notification
 
 ```bash
 pnpm run check-now
 ```
 
-This performs a single paperwork check and sends the result to Telegram.
+This performs a single paperwork check and sends the result to Telegram. **This is what GitHub Actions uses.**
+
+### Test Checker Only (no notification)
+
+```bash
+pnpm run check-only
+```
+
+This runs the checker without sending a Telegram notification. Useful for debugging selectors.
 
 ### Start the Scheduler
 
@@ -200,15 +208,17 @@ Check console output for detailed logs of what's happening during each check.
 ```
 paperwork-checker/
 ├── src/
-│   ├── index.ts       # Main scheduler
-│   ├── checker.ts     # Paperwork checking logic
-│   └── telegram.ts    # Telegram notification service
-├── screenshots/       # Debug screenshots (not in git)
-├── dist/              # Compiled JavaScript (after build)
-├── .env               # Your configuration (not in git)
-├── .env.example       # Example configuration
-├── package.json       # Dependencies and scripts
-└── tsconfig.json      # TypeScript configuration
+│   ├── index.ts            # Main scheduler (pnpm start)
+│   ├── check-and-notify.ts # Single check with notification (pnpm check-now)
+│   ├── checker.ts          # Paperwork checking logic only
+│   ├── telegram.ts         # Telegram notification service
+│   └── find-selectors.ts   # Helper to find CSS selectors
+├── screenshots/            # Debug screenshots (not in git)
+├── dist/                   # Compiled JavaScript (after build)
+├── .env                    # Your configuration (not in git)
+├── .env.example            # Example configuration
+├── package.json            # Dependencies and scripts
+└── tsconfig.json           # TypeScript configuration
 ```
 
 ## License

@@ -78,10 +78,10 @@ const resultText = await page.$eval('PUT_YOUR_RESULTS_SELECTOR_HERE', ...);
 ## Step 5: Test (2 minutes)
 
 ```bash
-# Test Telegram
+# Test Telegram connection
 pnpm run test-telegram
 
-# Test full check
+# Test full check with notification (this is what GitHub Actions runs)
 pnpm run check-now
 ```
 
