@@ -4,161 +4,172 @@ Automated paperwork status checker that runs twice daily and sends notifications
 
 ## Features
 
-- Automatically checks paperwork status twice daily
-- Sends notifications via Telegram
-- Configurable schedule
-- Takes screenshots for debugging
-- TypeScript for type safety
-- **Deploy on GitHub Actions for FREE** (recommended)
-- Or run locally on your machine
+- ✅ Automatically checks paperwork status twice daily
+- ✅ Sends notifications via Telegram
+- ✅ **Deploy on GitHub Actions**
+- ✅ Or run locally on your machine
+- ✅ Human-readable screenshot names with timestamps
+- ✅ TypeScript for type safety
+
+---
 
 ## Quick Start
 
-**Want to deploy to GitHub Actions?**
-👉 Skip to [GitHub Actions Deployment Guide](DEPLOYMENT.md) (recommended, completely FREE)
+### Option 1: GitHub Actions
 
-**Want to run locally?**
-Continue reading below.
+**Perfect for:** Always-on automation without running your own server.
 
-## Prerequisites
+1. **Create Telegram Bot**
+   - Open Telegram, search `@BotFather`
+   - Send `/newbot` and follow instructions
+   - Save your bot token
 
-- Node.js (v16 or higher) - only for local setup
-- pnpm (install with: `npm install -g pnpm`) - only for local setup
-- A Telegram account
+2. **Get Your Chat ID**
+   - Search `@userinfobot` in Telegram
+   - Send any message, copy the number
 
-## Local Setup
+3. **Push to GitHub**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/paperwork-checker.git
+   git push -u origin main
+   ```
 
-### 1. Install Dependencies
+4. **Add GitHub Secrets**
+   - Go to: **Settings → Secrets and variables → Actions**
+   - Click **"New repository secret"** for each:
+     - `PRACTICE_NUMBER` = Your practice number
+     - `TELEGRAM_BOT_TOKEN` = Bot token from BotFather
+     - `TELEGRAM_CHAT_ID` = Your chat ID (just the number)
+     - `WEBSITE_URL` = Website to check
 
-```bash
-pnpm install
+5. **Enable & Test**
+   - Go to **Actions** tab → Click "Paperwork Checker"
+   - Click **"Run workflow"** → Check your Telegram!
+
+**Schedule:** Runs at 9 AM and 6 PM UTC by default.
+
+**To change times:** Edit `.github/workflows/paperwork-check.yml` cron schedule.
+
+
+---
+
+### Option 2: Run Locally
+
+**Perfect for:** Running on your own computer.
+
+#### Setup
+
+1. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
+
+2. **Create Telegram Bot** (same as above)
+
+3. **Configure `.env`**
+   ```bash
+   cp .env.example .env
+   ```
+
+   Edit `.env`:
+   ```env
+   PRACTICE_NUMBER=your_practice_number
+   TELEGRAM_BOT_TOKEN=your_bot_token
+   TELEGRAM_CHAT_ID=your_chat_id
+   WEBSITE_URL=https://your-website.com
+   SCHEDULE_TIME_1=0 9 * * *
+   SCHEDULE_TIME_2=0 18 * * *
+   ```
+
+4. **Find & Update CSS Selectors**
+
+   Run helper script:
+   ```bash
+   pnpm run find-selectors
+   ```
+
+   Then update `src/checker.ts` with correct selectors:
+   ```typescript
+   await page.waitForSelector('#your-input-id')
+   await page.type('#your-input-id', practiceNumber)
+   await page.click('#your-submit-button')
+   await page.waitForSelector('.your-result-class')
+   ```
+
+5. **Test**
+   ```bash
+   # Test Telegram connection
+   pnpm run test-telegram
+
+   # Test full check with notification
+   pnpm run check-now
+   ```
+
+6. **Run**
+   ```bash
+   pnpm run build
+   pnpm start
+   ```
+
+---
+
+## Available Commands
+
+| Command | Description |
+|---------|-------------|
+| `pnpm run check-now` | Single check + Telegram notification (GitHub Actions uses this) |
+| `pnpm run check-only` | Single check without notification (for debugging) |
+| `pnpm run test-telegram` | Test Telegram connection |
+| `pnpm run find-selectors` | Open browser to help find CSS selectors |
+| `pnpm start` | Start continuous scheduler (local only) |
+| `pnpm run build` | Build TypeScript to JavaScript |
+
+---
+
+## GitHub Actions Configuration
+
+### Change Schedule
+
+Edit `.github/workflows/paperwork-check.yml`:
+
+```yaml
+schedule:
+  - cron: '0 9 * * *'   # 9 AM UTC
+  - cron: '0 18 * * *'  # 6 PM UTC
 ```
 
-### 2. Create a Telegram Bot
+**Time Zone Conversions:**
+- Italy (UTC+2): 9 AM local = `0 7 * * *`
+- New York (UTC-5): 9 AM local = `0 14 * * *`
+- Use: https://crontab.guru/
 
-1. Open Telegram and search for `@BotFather`
-2. Send `/newbot` command
-3. Follow the instructions to create your bot
-4. Copy the **Bot Token** you receive
+### Monitor Runs
 
-### 3. Get Your Chat ID
+- **Actions tab** → See all runs (green ✅ = success, red ❌ = failed)
+- **Telegram** → Receive notifications for each check
+- **Artifacts** → Download error screenshots if workflow fails
 
-1. Search for `@userinfobot` in Telegram
-2. Start a chat with it
-3. It will send you your **Chat ID**
-4. Copy this number
+---
 
-Alternatively:
-1. Send a message to your bot
-2. Visit: `https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates`
-3. Look for `"chat":{"id":` in the response
+## Running Locally 24/7
 
-### 4. Configure Environment Variables
+### Windows (PM2)
 
-1. Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env
-```
-
-2. Edit `.env` and fill in your details:
-
-```env
-PRACTICE_NUMBER=your_practice_number_here
-TELEGRAM_BOT_TOKEN=your_bot_token_from_botfather
-TELEGRAM_CHAT_ID=your_chat_id_number
-WEBSITE_URL=https://your-paperwork-site.com
-SCHEDULE_TIME_1=0 9 * * *
-SCHEDULE_TIME_2=0 18 * * *
-```
-
-### 5. Update Website Selectors
-
-Open `src/checker.ts` and update the CSS selectors to match your website:
-
-```typescript
-// Find the correct selectors by:
-// 1. Opening your website in browser
-// 2. Right-click on the input field -> Inspect
-// 3. Note the id, class, or name attribute
-
-// Update these lines:
-await page.waitForSelector('input[name="practice"]'); // Change 'name="practice"'
-await page.type('input[name="practice"]', practiceNumber);
-await page.click('button[type="submit"]'); // Change to match your button
-await page.waitForSelector('.result-container'); // Change to match results
-```
-
-## Usage
-
-### Test the Telegram Connection
-
-```bash
-pnpm run test-telegram
-```
-
-This will send a test message to your Telegram.
-
-### Test Manual Check with Notification
-
-```bash
-pnpm run check-now
-```
-
-This performs a single paperwork check and sends the result to Telegram. **This is what GitHub Actions uses.**
-
-### Test Checker Only (no notification)
-
-```bash
-pnpm run check-only
-```
-
-This runs the checker without sending a Telegram notification. Useful for debugging selectors.
-
-### Start the Scheduler
-
-```bash
-pnpm run build
-pnpm start
-```
-
-The scheduler will now run continuously and check twice daily according to your schedule.
-
-### Run in Development Mode
-
-```bash
-pnpm run dev
-```
-
-## Schedule Configuration
-
-The schedule uses cron syntax: `minute hour day month weekday`
-
-Examples:
-- `0 9 * * *` - Every day at 9:00 AM
-- `30 18 * * *` - Every day at 6:30 PM
-- `0 */6 * * *` - Every 6 hours
-- `0 9 * * 1-5` - Every weekday at 9:00 AM
-
-## Running as a Background Service
-
-### On Windows (using PM2)
-
-1. Install PM2:
 ```bash
 pnpm add -g pm2
-```
-
-2. Start the service:
-```bash
 pnpm run build
 pm2 start dist/index.js --name paperwork-checker
 pm2 save
 pm2 startup
 ```
 
-### On Linux/Mac (using systemd)
+### Linux/Mac (systemd)
 
-Create a service file `/etc/systemd/system/paperwork-checker.service`:
+Create `/etc/systemd/system/paperwork-checker.service`:
 
 ```ini
 [Unit]
@@ -176,50 +187,118 @@ Restart=on-failure
 WantedBy=multi-user.target
 ```
 
-Then:
 ```bash
 sudo systemctl enable paperwork-checker
 sudo systemctl start paperwork-checker
 ```
 
+---
+
 ## Troubleshooting
 
-### Screenshots for Debugging
+### GitHub Actions Not Running
 
-Screenshots are automatically saved in the `screenshots/` folder with human-readable names:
-- Success: `success_2025-10-24_14-30-45.png`
-- Errors: `error_2025-10-24_14-30-45.png`
+- ✓ Check if Actions are enabled: **Settings → Actions**
+- ✓ Verify secrets are set correctly (names are case-sensitive)
+- ✓ Check that you've messaged your bot at least once
+- ✓ Wait up to 5 minutes after scheduled time
 
-You can easily see when each screenshot was taken from the filename.
+### Telegram Not Working
 
-### Common Issues
+- ✓ Verify bot token and chat ID in secrets/`.env`
+- ✓ Check secret names: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+- ✓ Start a conversation with your bot first
+- ✓ Chat ID should be just the number (no quotes)
 
-1. **Telegram not sending**: Verify bot token and chat ID
-2. **Website not loading**: Check WEBSITE_URL in .env
-3. **Can't find elements**: Update selectors in checker.ts
-4. **Puppeteer errors**: May need to install Chromium dependencies
+### Website Check Failing
 
-### Logs
+- ✓ Run `pnpm run find-selectors` to verify selectors
+- ✓ Update selectors in `src/checker.ts`
+- ✓ Check screenshots in `screenshots/` folder
+- ✓ Download error screenshots from GitHub Actions artifacts
 
-Check console output for detailed logs of what's happening during each check.
+### Screenshots
+
+Error screenshots are saved automatically in `screenshots/` folder:
+- Format: `error_2025-10-24_14-30-45.png`
+- Easy to see when the error occurred
+- In GitHub Actions: Download from **Artifacts** section
+
+---
+
+## How It Works
+
+### GitHub Actions Flow
+
+```
+Every day at 9 AM & 6 PM UTC:
+  1. GitHub spins up Ubuntu VM
+  2. Installs Node.js, pnpm, dependencies, Chrome
+  3. Runs: pnpm run check-now
+     → Opens website with Puppeteer
+     → Enters practice number
+     → Clicks submit
+     → Extracts status
+     → Sends Telegram notification
+  4. Saves error screenshots if failed
+  5. VM shuts down (cost: $0)
+```
+
+### Local Flow
+
+```
+pnpm start:
+  1. Starts cron scheduler
+  2. Waits for scheduled time
+  3. Runs check + sends notification
+  4. Repeats daily
+```
+
+---
 
 ## Project Structure
 
 ```
 paperwork-checker/
+├── .github/workflows/
+│   └── paperwork-check.yml    # GitHub Actions workflow
 ├── src/
-│   ├── index.ts            # Main scheduler (pnpm start)
-│   ├── check-and-notify.ts # Single check with notification (pnpm check-now)
-│   ├── checker.ts          # Paperwork checking logic only
-│   ├── telegram.ts         # Telegram notification service
-│   └── find-selectors.ts   # Helper to find CSS selectors
-├── screenshots/            # Debug screenshots (not in git)
-├── dist/                   # Compiled JavaScript (after build)
-├── .env                    # Your configuration (not in git)
-├── .env.example            # Example configuration
-├── package.json            # Dependencies and scripts
-└── tsconfig.json           # TypeScript configuration
+│   ├── check-and-notify.ts    # Single check with notification
+│   ├── checker.ts              # Paperwork checking logic
+│   ├── telegram.ts             # Telegram service
+│   ├── index.ts                # Continuous scheduler
+│   └── find-selectors.ts       # Helper script
+├── screenshots/                # Auto-generated (gitignored)
+├── .env                        # Your config (gitignored)
+├── .env.example                # Config template
+└── package.json
 ```
+
+---
+
+## Environment Variables
+
+**Required:**
+- `PRACTICE_NUMBER` - Your practice number
+- `TELEGRAM_BOT_TOKEN` - From @BotFather
+- `TELEGRAM_CHAT_ID` - From @userinfobot
+- `WEBSITE_URL` - Website to check
+
+**Optional:**
+- `SCHEDULE_TIME_1` - First check time (default: `0 9 * * *`)
+- `SCHEDULE_TIME_2` - Second check time (default: `0 18 * * *`)
+
+---
+
+## Security
+
+- Never commit `.env` file (it's in `.gitignore`)
+- Use GitHub Secrets for credentials (encrypted)
+- Secrets are not visible in workflow logs
+- Screenshots folder is gitignored
+
+
+---
 
 ## License
 
