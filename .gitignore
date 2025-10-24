@@ -3,6 +3,7 @@ dist/
 .env
 *.log
 *.png
+.claudeignore
 .DS_Store
 .idea/
 pnpm-lock.yaml
