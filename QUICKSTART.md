@@ -1,5 +1,32 @@
 # Quick Start Guide
 
+## Deployment Options
+
+- **GitHub Actions** (recommended) - Free, automatic, no server needed → [Full Guide](DEPLOYMENT.md)
+- **Local Machine** - Run on your computer (instructions below)
+
+---
+
+## GitHub Actions Setup (Recommended)
+
+### Prerequisites
+- GitHub account
+- Telegram bot (see Step 1 below)
+
+### Quick Steps
+1. Create Telegram bot (Step 1 below)
+2. Get your Chat ID (Step 2 below)
+3. Push code to GitHub
+4. Add 4 secrets in GitHub Settings → [Secret Setup Guide](GITHUB-SECRETS-SETUP.md)
+5. Enable GitHub Actions
+6. Done! It runs automatically twice daily
+
+**Full instructions:** [DEPLOYMENT.md](DEPLOYMENT.md)
+
+---
+
+## Local Machine Setup
+
 ## Step 1: Create Telegram Bot (5 minutes)
 
 1. Open Telegram, search for `@BotFather`

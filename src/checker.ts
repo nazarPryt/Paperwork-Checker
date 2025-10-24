@@ -67,8 +67,10 @@ export async function checkPaperwork(): Promise<CheckResult> {
 
       console.log('Result extracted:', resultText)
 
-      // Optional: Take a screenshot for debugging
-      await page.screenshot({path: `screenshot-${Date.now()}.png`})
+      // Optional: Take a screenshot for debugging (only on error or if CI env variable is set)
+      if (process.env.CI || process.env.SAVE_SCREENSHOT === 'true') {
+         await page.screenshot({path: `screenshot-${Date.now()}.png`})
+      }
 
       await browser.close()
 
@@ -81,7 +83,16 @@ export async function checkPaperwork(): Promise<CheckResult> {
    } catch (error) {
       console.error('Error during paperwork check:', error)
 
+      // Take screenshot on error for debugging
       if (browser) {
+         try {
+            const page = (await browser.pages())[0]
+            if (page) {
+               await page.screenshot({path: `screenshot-error-${Date.now()}.png`})
+            }
+         } catch (screenshotError) {
+            console.error('Failed to take error screenshot:', screenshotError)
+         }
          await browser.close()
       }
 

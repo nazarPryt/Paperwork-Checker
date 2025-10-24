@@ -9,14 +9,24 @@ Automated paperwork status checker that runs twice daily and sends notifications
 - Configurable schedule
 - Takes screenshots for debugging
 - TypeScript for type safety
+- **Deploy on GitHub Actions for FREE** (recommended)
+- Or run locally on your machine
+
+## Quick Start
+
+**Want to deploy to GitHub Actions?**
+👉 Skip to [GitHub Actions Deployment Guide](DEPLOYMENT.md) (recommended, completely FREE)
+
+**Want to run locally?**
+Continue reading below.
 
 ## Prerequisites
 
-- Node.js (v16 or higher)
-- pnpm (install with: `npm install -g pnpm`)
+- Node.js (v16 or higher) - only for local setup
+- pnpm (install with: `npm install -g pnpm`) - only for local setup
 - A Telegram account
 
-## Setup
+## Local Setup
 
 ### 1. Install Dependencies
 
